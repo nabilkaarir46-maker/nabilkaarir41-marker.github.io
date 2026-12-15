@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio de Kaarir Nabil - Systèmes et Réseaux">
+  <title>Kaarir Nabil | Portfolio & CV</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary: #0f172a;
+      --accent: #2563eb;
+      --light: #eff6ff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --bg: #f1f5f9;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 25px 12px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: auto;
+      background: white;
+      padding: 38px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.06);
+    }
+
+    .nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-bottom: 30px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .brand {
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .btn {
+      background: var(--primary);
+      color: white;
+      border: none;
+      padding: 9px 15px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn:hover { background: var(--accent); }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .avatar {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg,#1e3a8a,#3b82f6);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 800;
+      border: 4px solid #dbeafe;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--primary);
+    }
+
+    .subtitle {
+      color: var(--accent);
+      font-weight: 700;
+      margin-top: 5px;
+    }
+
+    .availability {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--light);
+      color: var(--accent);
+      padding: 5px 10px;
+      border-radius: 6px;
+      font-size: .82rem;
+      font-weight: 700;
+    }
+
+    .contact-list {
+      list-style: none;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .contact-list li { margin: 6px 0; }
+
+    .contact-list a {
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 30px 0;
+    }
+
+    .section {
+      margin-bottom: 32px;
+      scroll-margin-top: 20px;
+    }
+
+    h2 {
+      color: var(--primary);
+      font-size: 1.15rem;
+      border-left: 4px solid var(--accent);
+      padding-left: 12px;
+      margin-bottom: 16px;
+      text-transform: uppercase;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 14px;
+    }
+
+    .skill-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .skill-card h3 {
+      color: var(--accent);
+      font-size: .95rem;
+      margin-bottom: 7px;
+    }
+
+    .skill-card p {
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: white;
+      padding: 7px 13px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+    }
+
+    .projects-grid {
+      display: grid;
+      gap: 15px;
+    }
+
+    .project-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 10px;
+      padding: 18px;
+    }
+
+    .project-box[hidden] { display: none; }
+
+    .project-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .project-header h3 {
+      color: var(--primary);
+      font-size: 1rem;
+    }
+
+    .badge {
+      background: var(--primary);
+      color: white;
+      padding: 3px 9px;
+      border-radius: 20px;
+      font-size: .75rem;
+    }
+
+    .project-desc {
+      font-size: .9rem;
+      margin-bottom: 10px;
+    }
+
+    .project-box ul {
+      padding-left: 20px;
+      color: var(--muted);
+      font-size: .88rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .tag {
+      background: var(--light);
+      color: var(--accent);
+      padding: 4px 8px;
+      border-radius: 5px;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .timeline-header h3 {
+      color: var(--primary);
+      font-size: .98rem;
+    }
+
+    .date {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .institution {
+      color: var(--muted);
+      font-size: .9rem;
+      margin-top: 5px;
+    }
+
+    .footer {
+      text-align: center;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      margin-top: 25px;
+      color: var(--muted);
+      font-size: .82rem;
+    }
+
+    @media(max-width:680px) {
+      .container { padding: 22px 16px; }
+      .profile-info {
+        flex-direction: column;
+        text-align: center;
+      }
+      .header { justify-content: center; }
+      .contact-list { text-align: center; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .nav-bar { justify-content: center; }
+      .brand { width: 100%; text-align: center; }
+      .nav-links { justify-content: center; }
+    }
+
+    @media print {
+      @page { size: A4; margin: 14mm; }
+      body { background: white; padding: 0; }
+      .container {
+        box-shadow: none;
+        max-width: 100%;
+        padding: 0;
+      }
+      .nav-bar, .filter-bar, .footer { display: none; }
+      .project-box, .skill-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+
+<body>
+<main class="container">
+
+  <nav class="nav-bar">
+    <div class="brand">NABIL.PORTFOLIO</div>
+
+    <div class="nav-links">
+      <a href="#profil">Profil</a>
+      <a href="#competences">Compétences</a>
+      <a href="#projets">Projets</a>
+      <a href="#formation">Formation</a>
+    </div>
+
+    <button class="btn" id="printButton">
+      Imprimer / PDF
+    </button>
+  </nav>
+
+  <header class="header">
+    <div class="profile-info">
+      <div class="avatar">NK</div>
+
+      <div>
+        <h1>KAARIR NABIL</h1>
+
+        <p class="subtitle">
+          Étudiant en Infrastructure Digitale – Systèmes et Réseaux (IDOSR)
+        </p>
+
+        <p class="availability">
+          Portfolio & CV • 2ᵉ année OFPPT
+        </p>
+      </div>
+    </div>
+
+    <ul class="contact-list">
+      <li>📍 Maroc</li>
+      <li>
+        🔗 <a href="https://github.com/nabilkaarir46-maker"
+        target="_blank" rel="noopener noreferrer">
+        GitHub : nabilkaarir46-maker</a>
+      </li>
+    </ul>
+  </header>
+
+  <hr class="divider">
+
+  <section id="profil" class="section">
+    <h2>Profil professionnel</h2>
+
+    <p>
+      Étudiant en 2ᵉ année en
+      <strong>Infrastructure Digitale – Option Systèmes et Réseaux</strong>
+      à l’OFPPT. Passionné par l’administration des systèmes,
+      les réseaux informatiques, le routage et la téléphonie IP (VoIP).
+      Je développe mes compétences à travers des travaux pratiques
+      et des projets de simulation.
+    </p>
+  </section>
+
+  <section id="competences" class="section">
+    <h2>Compétences techniques</h2>
+
+    <div class="skills-grid">
+
+      <div class="skill-card">
+        <h3>Réseaux & Cisco</h3>
+        <p>
+          IPv4/IPv6, Subnetting, VLAN, Routage inter-VLAN,
+          Switching et SSH.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Téléphonie IP (VoIP)</h3>
+        <p>
+          Cisco CME, Ephone, Ephone-dn,
+          DHCP Option 150 et Dial-Peer POTS / VoIP.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Systèmes</h3>
+        <p>
+          Windows 11, Windows Server, Linux
+          et commandes Shell Bash.
+        </p>
+      </div>
+
+      <div class="skill-card">
+        <h3>Développement & Outils</h3>
+        <p>
+          HTML5, CSS3, JavaScript, MySQL,
+          Cisco Packet Tracer, Git et GitHub.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projets" class="section">
+    <h2>Projets & réalisations</h2>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all">
+        Tous
+      </button>
+
+      <button class="filter-btn" data-filter="voip">
+        VoIP & Réseaux
+      </button>
+
+      <button class="filter-btn" data-filter="sysweb">
+        Systèmes & Web
+      </button>
+    </div>
+
+    <div class="projects-grid">
+
+      <article class="project-box project-item" data-category="voip">
+
+        <div class="project-header">
+          <h3>
+            Configuration d'une architecture de téléphonie IP (Cisco CME)
+          </h3>
+          <span class="badge">Projet pratique</span>
+        </div>
+
+        <p class="project-desc">
+          Étude et simulation d'une solution de téléphonie IP
+          avec un routeur Cisco 2811.
+        </p>
+
+        <ul>
+          <li>Étude du Voice VLAN et de la distribution DHCP.</li>
+          <li>Configuration de Cisco CME et création des extensions.</li>
+          <li>Étude du routage des appels avec Dial-Peer POTS et VoIP.</li>
+        </ul>
+
+        <div class="project-tags">
+          <span class="tag">Cisco CME</span>
+          <span class="tag">VoIP</span>
+          <span class="tag">DHCP</span>
+          <span class="tag">Packet Tracer</span>
+        </div>
+      </article>
+
+      <article class="project-box project-item" data-category="voip">
+
+        <div class="project-header">
+          <h3>Administration réseau & infrastructure sans fil</h3>
+          <span class="badge">Laboratoire</span>
+        </div>
+
+        <p class="project-desc">
+          Configuration des équipements réseau,
+          sécurisation des accès et réseaux sans fil.
+        </p>
+
+        <div class="project-tags">
+          <span class="tag">Switching</span>
+          <span class="tag">VLAN</span>
+          <span class="tag">WLC</span>
+          <span class="tag">SSH</span>
+        </div>
+      </article>
+
+      <article class="project-box project-item" data-category="sysweb">
+
+        <div class="project-header">
+          <h3>Administration systèmes & création de pages web</h3>
+          <span class="badge">Systèmes & Web</span>
+        </div>
+
+        <p class="project-desc">
+          Travaux pratiques en administration Linux,
+          découverte de MySQL et création d'un portfolio
+          publié avec GitHub Pages.
+        </p>
+
+        <div class="project-tags">
+          <span class="tag">Linux</span>
+          <span class="tag">MySQL</span>
+          <span class="tag">HTML / CSS / JS</span>
+          <span class="tag">GitHub Pages</span>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="formation" class="section">
+    <h2>Formation</h2>
+
+    <div class="timeline-header">
+      <h3>
+        Technicien Spécialisé en Infrastructure Digitale
+        – Option Systèmes et Réseaux
+      </h3>
+
+      <span class="date">2025 – Présent</span>
+    </div>
+
+    <p class="institution">
+      OFPPT – Office de la Formation Professionnelle
+      et de la Promotion du Travail, Maroc.
+      <br>
+      Niveau : 2ᵉ année.
+    </p>
+  </section>
+
+  <footer class="footer">
+    Portfolio personnel de Kaarir Nabil
+    • Réalisé en HTML, CSS et JavaScript
+  </footer>
+
+</main>
+
+<script>
+  // Impression et création PDF
+  document.getElementById("printButton").addEventListener("click", function() {
+    window.print();
+  });
+
+  // Filtrage des projets
+  const filterButtons = document.querySelectorAll(".filter-btn");
+  const projects = document.querySelectorAll(".project-item");
+
+  filterButtons.forEach(function(button) {
+    button.addEventListener("click", function() {
+
+      const category = button.dataset.filter;
+
+      filterButtons.forEach(function(btn) {
+        btn.classList.remove("active");
+      });
+
+      button.classList.add("active");
+
+      projects.forEach(function(project) {
+        if (category === "all" ||
+            project.dataset.category === category) {
+          project.hidden = false;
+        } else {
+          project.hidden = true;
+        }
+      });
+
+    });
+  });
+</script>
+
+</body>
+</html>
